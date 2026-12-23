@@ -59,6 +59,7 @@ private struct DetailContent: View {
         .navigationTitle(exercise.name)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { toolbar }
+        .toolbar(.hidden, for: .tabBar)
         .onAppear(perform: prepare)
         .onDisappear(perform: saveNote)
         .onChange(of: scenePhase) { _, phase in
