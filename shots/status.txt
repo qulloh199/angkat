@@ -1,0 +1,6 @@
+pemanasan hidup: 6123	0	UIKitApplication:com.angkat.gymtracker[5fdd][rb-legacy]
+barbel hidup: 7952	0	UIKitApplication:com.angkat.gymtracker[815a][rb-legacy]
+kardio hidup: 10572	0	UIKitApplication:com.angkat.gymtracker[1681][rb-legacy]
+bawah hidup: 12592	0	UIKitApplication:com.angkat.gymtracker[5837][rb-legacy]
+atur hidup: 14464	0	UIKitApplication:com.angkat.gymtracker[59fd][rb-legacy]
+gelap hidup: 16415	0	UIKitApplication:com.angkat.gymtracker[cdba][rb-legacy]
