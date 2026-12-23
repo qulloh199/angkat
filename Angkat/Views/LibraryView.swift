@@ -8,7 +8,7 @@ struct LibraryView: View {
     @State private var onlyFavorites = false
     @State private var onlyLogged = false
     @State private var form: FormRequest?
-    @State private var path: [String] = []
+    @State private var path: [String] = ProcessInfo.processInfo.environment["UJI"].map { [$0] } ?? []
 
     private struct FormRequest: Identifiable {
         let id = UUID()

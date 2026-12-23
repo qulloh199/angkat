@@ -6,7 +6,14 @@ struct AngkatApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView()
+            Group {
+                switch ProcessInfo.processInfo.environment["LAYAR"] {
+                case "riwayat": HistoryView()
+                case "atur": SettingsView()
+                case "baru": ExerciseForm(existing: nil, suggestedName: "Mesin Gym Saya", suggestedMuscle: .back) { _ in }
+                default: RootView()
+                }
+            }
                 .environment(store)
                 .environment(\.locale, Format.locale)
                 .tint(Theme.tint)
