@@ -55,6 +55,7 @@ private struct DetailContent: View {
             .padding(16)
         }
         .scrollDismissesKeyboard(.interactively)
+        .defaultScrollAnchor(ProcessInfo.processInfo.environment["BAWAH"] != nil ? .bottom : .top)
         .background(Theme.background)
         .navigationTitle(exercise.name)
         .navigationBarTitleDisplayMode(.inline)

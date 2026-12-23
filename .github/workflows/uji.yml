@@ -17,18 +17,17 @@ jobs:
           B=com.angkat.gymtracker; xcrun simctl install $ID build/Release-iphonesimulator/Angkat.app
           DOC="$(xcrun simctl get_app_container $ID $B data)/Documents"; mkdir -p "$DOC"
           mkdir -p shots
-          shot() { xcrun simctl terminate $ID $B; sleep 1; xcrun simctl launch $ID $B; sleep ${2:-14}; xcrun simctl io $ID screenshot --type=jpeg shots/$1.jpg; }
-          shot kosong 40
+          shot() { xcrun simctl terminate $ID $B; sleep 1; xcrun simctl launch $ID $B; sleep ${2:-14}; xcrun simctl io $ID screenshot --type=jpeg shots/$1.jpg; echo "$1 hidup: $(xcrun simctl spawn $ID launchctl list | grep angkat)" >> shots/status.txt; }
           python3 demo.py "$DOC/latihan.json"
-          shot daftar
-          export SIMCTL_CHILD_UJI=chest-press-machine; shot mesin
-          export SIMCTL_CHILD_UJI=barbell-bench-press; shot barbel
-          export SIMCTL_CHILD_UJI=treadmill; shot kardio
-          unset SIMCTL_CHILD_UJI
-          for l in riwayat atur baru; do export SIMCTL_CHILD_LAYAR=$l; shot $l; done; unset SIMCTL_CHILD_LAYAR
+          shot pemanasan 60
+          export SIMCTL_CHILD_UJI=barbell-bench-press; shot barbel 45
+          export SIMCTL_CHILD_UJI=treadmill; shot kardio 45
+          export SIMCTL_CHILD_UJI=chest-press-machine SIMCTL_CHILD_BAWAH=1; shot bawah 45
+          unset SIMCTL_CHILD_BAWAH SIMCTL_CHILD_UJI
+          export SIMCTL_CHILD_LAYAR=atur; shot atur 45; unset SIMCTL_CHILD_LAYAR
           xcrun simctl ui $ID appearance dark
-          export SIMCTL_CHILD_UJI=chest-press-machine; shot gelap
-          ls "$DOC"; ls ~/Library/Logs/DiagnosticReports | grep -i angkat; true
+          export SIMCTL_CHILD_UJI=chest-press-machine; shot gelap 45
+          ls "$DOC"; ls ~/Library/Logs/DiagnosticReports | grep -i angkat >> shots/status.txt; true
       - if: always()
         run: |
           for f in shots/*.jpg; do sips -Z 1300 $f >/dev/null; done
